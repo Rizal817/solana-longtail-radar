@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Long-Tail Radar — Token Analytics powered by CoinGecko API</title>
+<meta name="description" content="Analytics dashboard for Solana tokens: trending pools, fresh launches, top tokens and movers — live market data from the CoinGecko API. Built for the Long Tail Hackathon (Analytics, Data & Media track).">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="logo">◎</span>
+      <div>
+        <h1>Solana Long-Tail Radar</h1>
+        <p>Token analytics for the Solana long tail · Analytics, Data &amp; Media track</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="mode-badge" class="badge demo">Demo API</span>
+      <button id="refresh-btn" class="btn primary" type="button">↻ Refresh</button>
+    </div>
+  </div>
+  <nav class="wrap subnav">
+    <a class="nav-link" href="#trending">🔥 Trending pools</a>
+    <a class="nav-link" href="#fresh">🆕 Fresh launches</a>
+    <a class="nav-link" href="#tokens">🏆 Top Solana tokens</a>
+    <a class="nav-link" href="#movers">📈 Movers</a>
+    <a class="nav-link" href="#lookup">🔎 Token lookup</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div id="statusbar" class="statusbar">Loading data from CoinGecko…</div>
+
+  <section class="market-strip" aria-label="Market overview">
+    <div class="stat-card">
+      <span class="stat-label">SOL price</span>
+      <b id="m-sol-price" class="stat-value">—</b>
+      <span id="m-sol-chg" class="stat-change">—</span>
+      <small id="m-sol-vol"></small>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total crypto market cap</span>
+      <b id="m-total-mcap" class="stat-value">—</b>
+      <span id="m-total-chg" class="stat-change">—</span>
+      <small>All coins · CoinGecko</small>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Bitcoin dominance</span>
+      <b id="m-btc-dom" class="stat-value">—</b>
+      <span id="m-active" class="stat-change muted">—</span>
+      <small>Share of total market cap</small>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Top 50 Solana tokens</span>
+      <b id="m-eco-mcap" class="stat-value">—</b>
+      <span class="stat-change muted">combined market cap</span>
+      <small>Solana ecosystem · CoinGecko</small>
+    </div>
+  </section>
+
+  <section id="trending" class="panel">
+    <div class="panel-head">
+      <h2>🔥 Trending Solana pools</h2>
+      <span id="trending-count" class="count"></span>
+    </div>
+    <p class="panel-sub">The most active Solana DEX pools right now — price, 24h change, volume, FDV and liquidity, live from the CoinGecko Onchain API. Click a row for pool details.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Token</th><th class="num">Price</th><th class="num">24h %</th><th class="num">24h volume</th><th class="num">FDV</th><th class="num">Liquidity</th><th class="num">Buys / sells 24h</th><th>DEX</th></tr></thead>
+        <tbody id="trending-body"><tr><td colspan="9" class="loading">Loading trending pools…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fresh" class="panel">
+    <div class="panel-head">
+      <h2>🆕 Fresh launches</h2>
+      <span id="fresh-count" class="count"></span>
+    </div>
+    <p class="panel-sub">The newest Solana pools as they appear on-chain — spot new tokens early, with age, price, FDV and first volume. Click a row for pool details.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Token</th><th>Age</th><th class="num">Price</th><th class="num">24h %</th><th class="num">24h volume</th><th class="num">FDV</th><th class="num">Liquidity</th><th class="num">Buys / sells 24h</th></tr></thead>
+        <tbody id="fresh-body"><tr><td colspan="9" class="loading">Loading new pools…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tokens" class="panel">
+    <div class="panel-head">
+      <h2>🏆 Top Solana tokens</h2>
+      <span id="tokens-count" class="count"></span>
+    </div>
+    <p class="panel-sub">Solana-ecosystem tokens ranked by market cap, with 7-day sparklines. Click a row for full analytics and a price chart.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Token</th><th class="num">Price</th><th class="num">24h %</th><th class="num">7d %</th><th class="num">Market cap</th><th class="num">24h volume</th><th>Last 7 days</th></tr></thead>
+        <tbody id="tokens-body"><tr><td colspan="8" class="loading">Loading top tokens…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="movers" class="panel">
+    <div class="panel-head"><h2>📈 Biggest movers — last 24h</h2></div>
+    <p class="panel-sub">Computed live from the top-50 Solana tokens by market cap.</p>
+    <div class="movers-grid">
+      <div>
+        <h3 class="up">▲ Top gainers</h3>
+        <div id="gainers" class="mover-list"><p class="loading">Loading…</p></div>
+      </div>
+      <div>
+        <h3 class="down">▼ Top losers</h3>
+        <div id="losers" class="mover-list"><p class="loading">Loading…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lookup" class="panel">
+    <div class="panel-head"><h2>🔎 Token lookup</h2></div>
+    <p class="panel-sub">Search any token by name or symbol — or paste a Solana mint address to look it up directly (resolved through the CoinGecko API).</p>
+    <div class="lookup-row">
+      <input id="lookup-input" type="text" placeholder="e.g. bonk, jupiter, or a Solana mint address…" autocomplete="off">
+      <button id="lookup-btn" class="btn primary" type="button">Look up</button>
+    </div>
+    <p id="lookup-result" class="lookup-result"></p>
+  </section>
+
+  <section class="panel about">
+    <h2>About this dashboard</h2>
+    <p>Solana Long-Tail Radar tracks the long tail of Solana tokens — the thousands of tokens beyond the top few — using live market and on-chain data from the <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>: trending DEX pools, newly created pools, ecosystem market rankings, and per-token price history. It was built for the <a href="https://superteam.fun/earn/hackathon/long-tail" target="_blank" rel="noopener">Long Tail hackathon</a> (Analytics, Data &amp; Media track) during 1–15 December 2026.</p>
+    <p>The public live demo runs on the free CoinGecko Demo API (no key in the browser). Running it locally with a CoinGecko Pro API key (see README) unlocks the same code paths against the Pro API with higher limits. Market data is refreshed every 90 seconds; the Demo API is rate-limited, so the app queues requests and falls back to cached data instead of going blank.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>Market data provided by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · On-chain DEX data powered by CoinGecko Onchain (GeckoTerminal) · Built for the Long Tail Hackathon — Analytics, Data &amp; Media track · <a href="https://github.com/Rizal817/solana-longtail-radar" target="_blank" rel="noopener">Source on GitHub</a></p>
+  <p class="fine">Not financial advice. Prices in USD. Data refreshes every 90 seconds and may be delayed by API rate limits.</p>
+</footer>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-close" type="button" aria-label="Close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

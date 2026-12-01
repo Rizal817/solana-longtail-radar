@@ -1,0 +1,9 @@
+# Secrets — never commit these.
+.env
+*.pem
+*.key
+
+# Local tooling / OS junk.
+node_modules/
+.DS_Store
+Thumbs.db
