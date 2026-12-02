@@ -4,7 +4,7 @@ Analytics dashboard for Solana tokens — trending DEX pools, fresh launches, to
 
 Built for the **Long Tail Hackathon** (CoinGecko API × Superteam), **Analytics, Data & Media** track, 1–15 December 2026.
 
-**Live demo:** _(link added once deployed to GitHub Pages — see Deployment)_
+**Live demo:** [https://rizal817.github.io/solana-longtail-radar/](https://rizal817.github.io/solana-longtail-radar/) — demo video (Unlisted): [https://www.youtube.com/watch?v=-rwskDmnH54](https://www.youtube.com/watch?v=-rwskDmnH54)
 
 ![Solana Long-Tail Radar dashboard](docs/screenshot-dashboard.png)
 
